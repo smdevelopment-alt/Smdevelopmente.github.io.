@@ -1,881 +1,1404 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SM Development | Building Better Futures</title>
-    <meta name="description" content="SM Development - Residential and commercial property development, careers, sales and client services.">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f7f8fa;
-            color: #1f2933;
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        /* NAVIGATION */
-        header {
-            background: #ffffff;
-            border-bottom: 1px solid #e8eaed;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            max-width: 1180px;
-            margin: auto;
-            padding: 18px 25px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-        }
-
-        .logo {
-            font-size: 1.45rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: #003366;
-        }
-
-        .logo span {
-            color: #b18a45;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        nav a {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #344054;
-            transition: 0.3s ease;
-        }
-
-        nav a:hover {
-            color: #003366;
-        }
-
-        .nav-button {
-            background: #003366;
-            color: white !important;
-            padding: 10px 18px;
-            border-radius: 4px;
-        }
-
-        .nav-button:hover {
-            background: #00264d;
-        }
-
-        /* HERO */
-        .hero {
-            min-height: 650px;
-            background:
-                linear-gradient(rgba(0, 30, 60, 0.72), rgba(0, 20, 40, 0.76)),
-                url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85")
-                center/cover no-repeat;
-
-            display: flex;
-            align-items: center;
-        }
-
-        .hero-content {
-            max-width: 1180px;
-            width: 100%;
-            margin: auto;
-            padding: 80px 25px;
-            color: white;
-        }
-
-        .hero-label {
-            color: #d6b46a;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.7rem, 6vw, 5.2rem);
-            line-height: 1.05;
-            max-width: 800px;
-            margin-bottom: 25px;
-            font-weight: 800;
-        }
-
-        .hero p {
-            max-width: 650px;
-            font-size: 1.12rem;
-            color: #eef2f6;
-            margin-bottom: 35px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            border: none;
-            background: #003366;
-            color: white;
-            padding: 13px 25px;
-            border-radius: 4px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s ease;
-        }
-
-        .btn:hover {
-            background: #00264d;
-            transform: translateY(-1px);
-        }
-
-        .btn-light {
-            background: white;
-            color: #003366;
-        }
-
-        .btn-light:hover {
-            background: #f1f3f5;
-        }
-
-        .btn-email {
-            background: #003366;
-        }
-
-        /* GENERAL */
-        .section {
-            max-width: 1180px;
-            margin: auto;
-            padding: 90px 25px;
-        }
-
-        .section-header {
-            max-width: 700px;
-            margin-bottom: 45px;
-        }
-
-        .section-label {
-            color: #b18a45;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .section h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            line-height: 1.2;
-            color: #003366;
-            margin-bottom: 15px;
-        }
-
-        .section-header p {
-            color: #667085;
-            font-size: 1rem;
-        }
-
-        /* ABOUT */
-        .about {
-            background: white;
-        }
-
-        .about-grid {
-            max-width: 1180px;
-            margin: auto;
-            padding: 90px 25px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 65px;
-            align-items: center;
-        }
-
-        .about-image {
-            min-height: 480px;
-            background:
-                linear-gradient(rgba(0, 35, 70, 0.12), rgba(0, 35, 70, 0.12)),
-                url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85")
-                center/cover no-repeat;
-        }
-
-        .about-text h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            color: #003366;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .about-text p {
-            color: #667085;
-            margin-bottom: 18px;
-        }
-
-        /* VALUES */
-        .values {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-            margin-top: 45px;
-        }
-
-        .value-card {
-            background: white;
-            border: 1px solid #e7e9ec;
-            padding: 30px;
-            transition: 0.3s ease;
-        }
-
-        .value-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
-        }
-
-        .value-line {
-            width: 40px;
-            height: 3px;
-            background: #b18a45;
-            margin-bottom: 22px;
-        }
-
-        .value-card h3 {
-            color: #003366;
-            margin-bottom: 10px;
-            font-size: 1.15rem;
-        }
-
-        .value-card p {
-            color: #667085;
-            font-size: 0.92rem;
-        }
-
-        /* COMPANY STORY */
-        .story-section {
-            background: #f7f8fa;
-        }
-
-        .story-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 55px;
-            align-items: center;
-        }
-
-        .story-image {
-            min-height: 430px;
-            background:
-                linear-gradient(rgba(0,35,70,.15),rgba(0,35,70,.15)),
-                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85")
-                center/cover no-repeat;
-        }
-
-        .story-text p {
-            color: #667085;
-            margin-bottom: 18px;
-        }
-
-        /* HIGHLIGHTS */
-        .highlights {
-            background: white;
-        }
-
-        .highlight-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-        }
-
-        .highlight-card {
-            padding: 32px 20px;
-            text-align: center;
-            border: 1px solid #e5e7eb;
-            background: #fff;
-            transition: .3s ease;
-        }
-
-        .highlight-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(0,0,0,.06);
-        }
-
-        .highlight-number {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #003366;
-            margin-bottom: 6px;
-        }
-
-        .highlight-card h3 {
-            font-size: .95rem;
-            color: #344054;
-        }
-
-        /* PROJECTS */
-        .projects {
-            background: #f7f8fa;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .project-card {
-            background: white;
-            border: 1px solid #e6e8eb;
-            overflow: hidden;
-            transition: 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-        }
-
-        .project-image {
-            height: 300px;
-            background-position: center;
-            background-size: cover;
-        }
-
-        .project-image.one {
-            background-image: url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85");
-        }
-
-        .project-image.two {
-            background-image: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85");
-        }
-
-        .project-info {
-            padding: 28px;
-        }
-
-        .project-info small {
-            color: #b18a45;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .project-info h3 {
-            color: #003366;
-            font-size: 1.4rem;
-            margin: 8px 0;
-        }
-
-        .project-info p {
-            color: #667085;
-            font-size: 0.92rem;
-        }
-
-        /* CAREER HIGHLIGHT */
-        .career-highlight {
-            background:
-                linear-gradient(rgba(0,35,70,.94),rgba(0,35,70,.94)),
-                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85")
-                center/cover no-repeat;
-            color: white;
-        }
-
-        .career-highlight-inner {
-            max-width: 1180px;
-            margin: auto;
-            padding: 85px 25px;
-            display: grid;
-            grid-template-columns: 1.4fr .8fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .career-highlight h2 {
-            color: white;
-            font-size: clamp(2rem,4vw,3.2rem);
-            line-height: 1.15;
-            margin-bottom: 18px;
-        }
-
-        .career-highlight p {
-            color: #d9e2ec;
-            max-width: 650px;
-            margin-bottom: 25px;
-        }
-
-        .career-box {
-            background: rgba(255,255,255,.08);
-            border: 1px solid rgba(255,255,255,.2);
-            padding: 32px;
-        }
-
-        .career-box h3 {
-            color: white;
-            margin-bottom: 10px;
-        }
-
-        .career-box p {
-            margin-bottom: 20px;
-            font-size: .92rem;
-        }
-
-        /* SERVICES */
-        .services {
-            background: white;
-        }
-
-        .service-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            list-style: none;
-        }
-
-        .service-list li {
-            border: 1px solid #e4e7ec;
-            padding: 22px 25px;
-            background: #fff;
-            color: #344054;
-            font-weight: 600;
-            position: relative;
-            padding-left: 45px;
-        }
-
-        .service-list li::before {
-            content: "";
-            position: absolute;
-            left: 22px;
-            top: 32px;
-            width: 7px;
-            height: 7px;
-            background: #b18a45;
-            border-radius: 50%;
-        }
-
-        /* DEVELOPMENT PROCESS */
-        .process-section {
-            background: #f7f8fa;
-        }
-
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(5,1fr);
-            gap: 15px;
-        }
-
-        .process-card {
-            background: white;
-            border: 1px solid #e4e7ec;
-            padding: 28px 16px;
-            text-align: center;
-        }
-
-        .process-number {
-            width: 42px;
-            height: 42px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            background: #003366;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
-
-        .process-card h3 {
-            color: #003366;
-            margin-bottom: 8px;
-        }
-
-        .process-card p {
-            color: #667085;
-            font-size: .87rem;
-        }
-
-        /* VIDEOS */
-        .videos {
-            background: white;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(2,1fr);
-            gap: 25px;
-        }
-
-        .video-card {
-            background: #f7f8fa;
-            border: 1px solid #e5e7eb;
-            overflow: hidden;
-        }
-
-        .video-card video {
-            width: 100%;
-            height: 320px;
-            display: block;
-            object-fit: cover;
-            background: #071a2d;
-        }
-
-        .video-info {
-            padding: 25px;
-        }
-
-        .video-info h3 {
-            color: #003366;
-            margin-bottom: 8px;
-        }
-
-        .video-info p {
-            color: #667085;
-            font-size: .92rem;
-        }
-
-        /* CAREERS & CONTACT */
-        .careers-contact {
-            background: #f7f8fa;
-        }
-
-        .form-section {
-            background: white;
-            border: 1px solid #e5e7eb;
-            padding: 40px;
-            margin-top: 30px;
-        }
-
-        .form-section h3 {
-            color: #003366;
-            font-size: 1.35rem;
-            margin-bottom: 10px;
-        }
-
-        .form-section p {
-            color: #667085;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: 700;
-            color: #344054;
-            margin-bottom: 7px;
-            font-size: 0.9rem;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            border: 1px solid #d0d5dd;
-            border-radius: 3px;
-            padding: 13px 14px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            color: #1d2939;
-            background: white;
-            outline: none;
-            transition: 0.2s ease;
-        }
-
-        input:focus,
-        textarea:focus {
-            border-color: #003366;
-            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.08);
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .submit-btn {
-            width: 100%;
-            margin-top: 5px;
-        }
-
-        hr {
-            border: 0;
-            border-top: 1px solid #e4e7ec;
-            margin: 35px 0;
-        }
-
-        /* NEWS */
-        .news-section {
-            background: white;
-        }
-
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 22px;
-        }
-
-        .news-card {
-            border: 1px solid #e5e7eb;
-            padding: 28px;
-            transition: .3s ease;
-        }
-
-        .news-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(0,0,0,.06);
-        }
-
-        .news-date {
-            color: #b18a45;
-            font-size: .78rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .news-card h3 {
-            color: #003366;
-            margin: 10px 0;
-        }
-
-        .news-card p {
-            color: #667085;
-            font-size: .92rem;
-        }
-
-        /* FAQ */
-        .faq-section {
-            background: #f7f8fa;
-        }
-
-        .faq-list {
-            max-width: 850px;
-        }
-
-        .faq-item {
-            background: white;
-            border: 1px solid #e4e7ec;
-            padding: 23px 25px;
-            margin-bottom: 10px;
-        }
-
-        .faq-item h3 {
-            color: #003366;
-            font-size: 1rem;
-            margin-bottom: 7px;
-        }
-
-        .faq-item p {
-            color: #667085;
-            font-size: .92rem;
-        }
-
-        /* CTA */
-        .cta {
-            background: #003366;
-            color: white;
-            text-align: center;
-            padding: 80px 25px;
-        }
-
-        .cta h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 15px;
-        }
-
-        .cta p {
-            max-width: 650px;
-            margin: 0 auto 28px;
-            color: #d9e2ec;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #071a2d;
-            color: #cbd5e1;
-            padding: 45px 25px 30px;
-            font-size: 0.9rem;
-        }
-
-        .footer-grid {
-            max-width: 1180px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1.3fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 35px;
-        }
-
-        .footer-brand h3 {
-            color: white;
-            margin-bottom: 12px;
-            font-size: 1.3rem;
-        }
-
-        .footer-brand h3 span {
-            color: #d6b46a;
-        }
-
-        .footer-brand p {
-            color: #94a3b8;
-            max-width: 400px;
-        }
-
-        .footer-column h4 {
-            color: white;
-            margin-bottom: 12px;
-        }
-
-        .footer-column a {
-            display: block;
-            color: #94a3b8;
-            margin-bottom: 7px;
-            transition: .2s ease;
-        }
-
-        .footer-column a:hover {
-            color: #d6b46a;
-        }
-
-        .footer-bottom {
-            max-width: 1180px;
-            margin: auto;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,.1);
-            text-align: center;
-            color: #94a3b8;
-        }
-
-        /* MOBILE */
-        @media (max-width: 800px) {
-
-            nav {
-                display: none;
-            }
-
-            .hero {
-                min-height: 580px;
-            }
-
-            .about-grid,
-            .story-grid {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-
-            .about-image,
-            .story-image {
-                min-height: 350px;
-            }
-
-            .values {
-                grid-template-columns: 1fr;
-            }
-
-            .highlight-grid {
-                grid-template-columns: repeat(2,1fr);
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .career-highlight-inner {
-                grid-template-columns: 1fr;
-            }
-
-            .service-list {
-                grid-template-columns: 1fr;
-            }
-
-            .process-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .news-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-section {
-                padding: 25px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .video-card video {
-                height: 250px;
-            }
-        }
-
-        @media (max-width: 500px) {
-
-            .nav-container {
-                padding: 15px 18px;
-            }
-
-            .hero-content {
-                padding: 65px 20px;
-            }
-
-            .section {
-                padding: 65px 20px;
-            }
-
-            .about-grid {
-                padding: 65px 20px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .hero-buttons .btn {
-                text-align: center;
-            }
-
-            .highlight-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .career-highlight-inner {
-                padding: 65px 20px;
-            }
-        }
-    </style>
-  </head>
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SM Development | Building Better Futures</title>
+
+<meta name="description" content="SM Development - Property development, careers, opportunities and client services.">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f7f8fa;
+    color:#1f2933;
+    line-height:1.7;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+header{
+    background:#ffffff;
+    border-bottom:1px solid #e8eaed;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-container{
+    max-width:1180px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.logo{
+    font-size:1.45rem;
+    font-weight:800;
+    letter-spacing:1.5px;
+    color:#003366;
+}
+
+.logo span{
+    color:#b18a45;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+nav a{
+    font-size:.92rem;
+    font-weight:600;
+    color:#344054;
+}
+
+nav a:hover{
+    color:#003366;
+}
+
+.nav-button{
+    background:#003366;
+    color:white!important;
+    padding:10px 18px;
+    border-radius:4px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:650px;
+    background:
+    linear-gradient(rgba(0,30,60,.72),rgba(0,20,40,.76)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85")
+    center/cover no-repeat;
+
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:1180px;
+    width:100%;
+    margin:auto;
+    padding:80px 25px;
+    color:white;
+}
+
+.hero-label{
+    color:#d6b46a;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:.82rem;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:clamp(2.7rem,6vw,5.2rem);
+    line-height:1.05;
+    max-width:800px;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.hero p{
+    max-width:650px;
+    font-size:1.12rem;
+    color:#eef2f6;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    border:none;
+    background:#003366;
+    color:white;
+    padding:13px 25px;
+    border-radius:4px;
+    font-size:.95rem;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#00264d;
+}
+
+.btn-light{
+    background:white;
+    color:#003366;
+}
+
+/* GENERAL */
+
+.section{
+    max-width:1180px;
+    margin:auto;
+    padding:90px 25px;
+}
+
+.section-header{
+    max-width:700px;
+    margin-bottom:45px;
+}
+
+.section-label{
+    color:#b18a45;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:.78rem;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.section h2{
+    font-size:clamp(2rem,4vw,3rem);
+    line-height:1.2;
+    color:#003366;
+    margin-bottom:15px;
+}
+
+.section-header p{
+    color:#667085;
+}
+
+/* ABOUT */
+
+.about{
+    background:white;
+}
+
+.about-grid{
+    max-width:1180px;
+    margin:auto;
+    padding:90px 25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:65px;
+    align-items:center;
+}
+
+.about-image{
+    min-height:480px;
+    background:
+    linear-gradient(rgba(0,35,70,.12),rgba(0,35,70,.12)),
+    url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85")
+    center/cover no-repeat;
+}
+
+.about-text h2{
+    font-size:clamp(2rem,4vw,3rem);
+    color:#003366;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:#667085;
+    margin-bottom:18px;
+}
+
+/* VALUES */
+
+.values{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.value-card{
+    background:white;
+    border:1px solid #e7e9ec;
+    padding:30px;
+}
+
+.value-line{
+    width:40px;
+    height:3px;
+    background:#b18a45;
+    margin-bottom:22px;
+}
+
+.value-card h3{
+    color:#003366;
+    margin-bottom:10px;
+}
+
+.value-card p{
+    color:#667085;
+    font-size:.92rem;
+}
+
+/* CAREERS */
+
+.careers{
+    background:#f7f8fa;
+}
+
+.job-highlight{
+    background:#003366;
+    color:white;
+    padding:45px;
+    margin-bottom:35px;
+    border-radius:3px;
+}
+
+.job-highlight .section-label{
+    color:#d6b46a;
+}
+
+.job-highlight h2{
+    color:white;
+    margin-bottom:15px;
+}
+
+.job-highlight p{
+    color:#d9e2ec;
+    max-width:750px;
+}
+
+.job-points{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.job-point{
+    border:1px solid rgba(255,255,255,.2);
+    padding:20px;
+}
+
+.job-point strong{
+    display:block;
+    color:#d6b46a;
+    margin-bottom:5px;
+}
+
+.form-section{
+    background:white;
+    border:1px solid #e5e7eb;
+    padding:40px;
+}
+
+.form-section h3{
+    color:#003366;
+    font-size:1.35rem;
+    margin-bottom:10px;
+}
+
+.form-section p{
+    color:#667085;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:700;
+    color:#344054;
+    margin-bottom:7px;
+    font-size:.9rem;
+}
+
+input,textarea{
+    width:100%;
+    border:1px solid #d0d5dd;
+    border-radius:3px;
+    padding:13px 14px;
+    font-family:inherit;
+    font-size:.95rem;
+    color:#1d2939;
+    background:white;
+    outline:none;
+}
+
+textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+input:focus,textarea:focus{
+    border-color:#003366;
+}
+
+hr{
+    border:0;
+    border-top:1px solid #e4e7ec;
+    margin:35px 0;
+}
+
+/* PROJECTS */
+
+.projects{
+    background:#f7f8fa;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.project-card{
+    background:white;
+    border:1px solid #e6e8eb;
+    overflow:hidden;
+}
+
+.project-image{
+    height:300px;
+    background-position:center;
+    background-size:cover;
+}
+
+.project-image.one{
+    background-image:url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85");
+}
+
+.project-image.two{
+    background-image:url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85");
+}
+
+.project-info{
+    padding:28px;
+}
+
+.project-info small{
+    color:#b18a45;
+    text-transform:uppercase;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.project-info h3{
+    color:#003366;
+    font-size:1.4rem;
+    margin:8px 0;
+}
+
+.project-info p{
+    color:#667085;
+    font-size:.92rem;
+}
+
+/* SERVICES */
+
+.services{
+    background:white;
+}
+
+.service-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    list-style:none;
+}
+
+.service-list li{
+    border:1px solid #e4e7ec;
+    padding:22px 25px 22px 45px;
+    background:white;
+    color:#344054;
+    font-weight:600;
+    position:relative;
+}
+
+.service-list li:before{
+    content:"";
+    position:absolute;
+    left:22px;
+    top:32px;
+    width:7px;
+    height:7px;
+    background:#b18a45;
+    border-radius:50%;
+}
+
+/* STORY */
+
+.story{
+    background:white;
+}
+
+.story-grid{
+    max-width:1180px;
+    margin:auto;
+    padding:90px 25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:65px;
+    align-items:center;
+}
+
+.story-image{
+    min-height:450px;
+    background:
+    linear-gradient(rgba(0,35,70,.12),rgba(0,35,70,.12)),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85")
+    center/cover no-repeat;
+}
+
+.story-text h2{
+    font-size:clamp(2rem,4vw,3rem);
+    color:#003366;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.story-text p{
+    color:#667085;
+    margin-bottom:18px;
+}
+
+/* PROCESS */
+
+.process{
+    background:#f7f8fa;
+}
+
+.process-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+.process-card{
+    background:white;
+    border:1px solid #e4e7ec;
+    padding:30px 18px;
+    text-align:center;
+}
+
+.process-number{
+    width:42px;
+    height:42px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:#003366;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+}
+
+.process-card h3{
+    color:#003366;
+    margin-bottom:8px;
+}
+
+.process-card p{
+    color:#667085;
+    font-size:.88rem;
+}
+
+/* VIDEOS */
+
+.videos{
+    background:white;
+}
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.video-card{
+    background:white;
+    border:1px solid #e5e7eb;
+    overflow:hidden;
+}
+
+.video-card video{
+    width:100%;
+    height:320px;
+    display:block;
+    object-fit:cover;
+    background:#071a2d;
+}
+
+.video-info{
+    padding:25px;
+}
+
+.video-info h3{
+    color:#003366;
+    margin-bottom:8px;
+}
+
+.video-info p{
+    color:#667085;
+    font-size:.92rem;
+}
+
+/* NEWS */
+
+.news{
+    background:#f7f8fa;
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.news-card{
+    background:white;
+    border:1px solid #e5e7eb;
+    padding:28px;
+}
+
+.news-date{
+    color:#b18a45;
+    font-size:.78rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.news-card h3{
+    color:#003366;
+    margin:10px 0;
+}
+
+.news-card p{
+    color:#667085;
+    font-size:.92rem;
+}
+
+/* FAQ */
+
+.faq{
+    background:white;
+}
+
+.faq-list{
+    max-width:850px;
+}
+
+.faq-item{
+    border-bottom:1px solid #e4e7ec;
+    padding:23px 0;
+}
+
+.faq-item h3{
+    color:#003366;
+    font-size:1rem;
+    margin-bottom:7px;
+}
+
+.faq-item p{
+    color:#667085;
+    font-size:.92rem;
+}
+
+/* CTA */
+
+.cta{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:80px 25px;
+}
+
+.cta h2{
+    font-size:clamp(2rem,4vw,3rem);
+    margin-bottom:15px;
+}
+
+.cta p{
+    max-width:650px;
+    margin:0 auto 28px;
+    color:#d9e2ec;
+}
+
+/* FOOTER */
+
+footer{
+    background:#071a2d;
+    color:#cbd5e1;
+    text-align:center;
+    padding:35px 20px;
+    font-size:.9rem;
+}
+
+footer a{
+    color:#d6b46a;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        min-height:580px;
+    }
+
+    .about-grid,
+    .story-grid{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .about-image,
+    .story-image{
+        min-height:350px;
+    }
+
+    .values,
+    .job-points{
+        grid-template-columns:1fr;
+    }
+
+    .project-grid,
+    .service-list,
+    .video-grid{
+        grid-template-columns:1fr;
+    }
+
+    .process-grid{
+        grid-template-columns:1fr;
+    }
+
+    .news-grid{
+        grid-template-columns:1fr;
+    }
+
+    .video-card video{
+        height:250px;
+    }
+
+    .form-section,
+    .job-highlight{
+        padding:25px;
+    }
+}
+
+@media(max-width:500px){
+
+    .nav-container{
+        padding:15px 18px;
+    }
+
+    .hero-content{
+        padding:65px 20px;
+    }
+
+    .section,
+    .about-grid,
+    .story-grid{
+        padding:65px 20px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .hero-buttons .btn{
+        text-align:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="nav-container">
+
+<a href="#home" class="logo">
+SM <span>DEVELOPMENT</span>
+</a>
+
+<nav>
+<a href="#about">About</a>
+<a href="#careers">Careers</a>
+<a href="#projects">Projects</a>
+<a href="#services">Services</a>
+<a href="#story">Our Story</a>
+<a href="mailto:smdevlopment@gmail.com" class="nav-button">
+Contact Us
+</a>
+</nav>
+
+</div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="hero-label">
+Property Development & Opportunities
+</div>
+
+<h1>
+Building Places.<br>
+Creating Possibilities.
+</h1>
+
+<p>
+SM Development delivers thoughtfully planned residential and
+commercial properties while creating opportunities for talented
+people to grow and contribute to our continued development.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#careers" class="btn">
+View Career Opportunities
+</a>
+
+<a href="#projects" class="btn btn-light">
+Explore Our Projects
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="about-grid">
+
+<div class="about-image"></div>
+
+<div class="about-text">
+
+<div class="section-label">
+About SM Development
+</div>
+
+<h2>
+Developing spaces designed for better living.
+</h2>
+
+<p>
+SM Development is committed to creating quality residential
+and commercial properties in locations that offer convenience,
+accessibility and long-term value.
+</p>
+
+<p>
+From development and property services to client support and
+professional opportunities, our approach is centred around
+quality, professionalism and dependable service.
+</p>
+
+<a href="mailto:smdevlopment@gmail.com" class="btn">
+Speak With Us
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="section">
+
+<div class="section-header">
+
+<div class="section-label">
+Why Choose Us
+</div>
+
+<h2>
+Built around quality and value.
+</h2>
+
+<p>
+Every development is approached with careful attention to
+location, functionality and the needs of the people who will
+use the space.
+</p>
+
+</div>
+
+<div class="values">
+
+<div class="value-card">
+<div class="value-line"></div>
+<h3>Quality Development</h3>
+<p>
+We focus on creating properties that combine practical
+design, quality and lasting value.
+</p>
+</div>
+
+<div class="value-card">
+<div class="value-line"></div>
+<h3>Prime Locations</h3>
+<p>
+Strategically situated near business districts, lifestyle
+hubs and major thoroughfares.
+</p>
+</div>
+
+<div class="value-card">
+<div class="value-line"></div>
+<h3>Client Focused</h3>
+<p>
+We aim to provide a straightforward and professional
+experience from enquiry through to completion.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CAREERS - MOVED TO THE MIDDLE -->
+
+<section class="careers" id="careers">
+
+<div class="section">
+
+<div class="section-header">
+
+<div class="section-label">
+Join Our Team
+</div>
+
+<h2>
+Careers & Job Opportunities
+</h2>
+
+<p>
+We are always interested in connecting with motivated,
+reliable and talented people who would like to become part
+of our growing organization.
+</p>
+
+</div>
+
+
+<div class="job-highlight">
+
+<div class="section-label">
+Career Opportunities
+</div>
+
+<h2>
+Build Your Future With Us
+</h2>
+
+<p>
+SM Development values people who bring professionalism,
+commitment, attention to detail and a willingness to learn.
+If you are interested in an opportunity with us, submit your
+application and tell us about your background and experience.
+</p>
+
+<div class="job-points">
+
+<div class="job-point">
+<strong>01</strong>
+Professional Opportunities
+</div>
+
+<div class="job-point">
+<strong>02</strong>
+Remote & Flexible Opportunities
+</div>
+
+<div class="job-point">
+<strong>03</strong>
+Submit Your Application
+</div>
+
+</div>
+
+</div>
+
+
+<div class="form-section">
+
+<a href="mailto:smdevlopment@gmail.com?subject=Job%20Application"
+class="btn">
+Email Resume Directly
+</a>
+
+<hr>
+
+<h3>
+Submit Job Application Online
+</h3>
+
+<p style="margin-bottom:25px;">
+Complete the form below and submit your application.
+</p>
+
+<form action="https://formspree.io/f/xkjwqroq" method="POST">
+
+<input type="hidden"
+name="_subject"
+value="New Job Application from Website">
+
+<div class="form-group">
+
+<label for="job-name">
+Full Name
+</label>
+
+<input
+type="text"
+id="job-name"
+name="name"
+required
+placeholder="Your full name">
+
+</div>
+
+
+<div class="form-group">
+
+<label for="job-email">
+Your Email
+</label>
+
+<input
+type="email"
+id="job-email"
+name="email"
+required
+placeholder="your@email.com">
+
+</div>
+
+
+<div class="form-group">
+
+<label for="phone">
+Phone Number
+</label>
+
+<input
+type="tel"
+id="phone"
+name="phone"
+placeholder="Your phone number">
+
+</div>
+
+
+<div class="form-group">
+
+<label for="position">
+Position Applying For
+</label>
+
+<input
+type="text"
+id="position"
+name="position"
+required
+placeholder="Position you are applying for">
+
+</div>
+
+
+<div class="form-group">
+
+<label for="cover-letter">
+Cover Letter / Experience Summary
+</label>
+
+<textarea
+id="cover-letter"
+name="cover_letter"
+required
+placeholder="Tell us about your background, experience, skills and why you would like to join SM Development...">
+</textarea>
+
+</div>
+
+
+<button type="submit" class="btn">
+Submit Application
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+<div class="section">
+
+<div class="section-header">
+
+<div class="section-label">
+Our Portfolio
+</div>
+
+<h2>
+Our Projects
+</h2>
+
+<p>
+Explore our approach to residential and commercial property
+development.
+</p>
+
+</div>
+
+<div class="project-grid">
+
+<div class="project-card">
+
+<div class="project-image one"></div>
+
+<div class="project-info">
+
+<small>
+Residential Development
+</small>
+
+<h3>
+Modern Living
+</h3>
+
+<p>
+Thoughtfully designed residential spaces created for comfort,
+convenience and contemporary living.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project-card">
+
+<div class="project-image two"></div>
+
+<div class="project-info">
+
+<small>
+Property Development
+</small>
+
+<h3>
+Prime Locations
+</h3>
+
+<p>
+Developments positioned to provide accessibility, convenience
+and long-term property value.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+<div class="section">
+
+<div class="section-header">
+
+<div class="section-label">
+What We Do
+</div>
+
+<h2>
+Our Services
+</h2>
+
+<p>
+Professional property development and client services
+tailored to meet different property needs.
+</p>
+
+</div>
+
+<ul class="service-list">
+
+<li>
+Residential Property Development
+</li>
+
+<li>
+Commercial Projects
+</li>
+
+<li>
+Property Sales & Client Inquiries
+</li>
+
+<li>
+Customer Support & Digital Services
+</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<!-- OUR STORY -->
+
+<section class="story" id="story">
+
+<div class="story-grid">
+
+<div class="story-image"></div>
+
+<div class="story-text">
+
+<div class="section-label">
+Our Story
+</div>
+
+<h2>
+How SM Development Started
+</h2>
+
+<p>
+SM Development was founded with a clear vision to create
+thoughtfully planned properties that combine quality,
+convenience and lasting value.
+</p>
+
+<p>
+From the beginning, our focus has been on developing spaces
+that respond to the changing needs of individuals, families,
+businesses and communities.
+</p>
+
+<p>
+Today, that vision continues to guide our approach to property
+development, client service and long-term growth.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DEVELOPMENT PROCESS -->
+
+<section class="process">
+
+<div class="section">
+
+<div class="section-header">
+
+<div class="section-label">
+Our Approach
+</div>
+
+<h2>
+From Vision to Development
+</h2>
+
+<p>
+Every project is approached with careful planning, attention
+to detail and a commitment to quality.
+</p>
+
+</div>
+
+<div class="process-grid">
+
+<div class="process-card">
+
+<div class="process-number">1</div>
+
+<h3>
+Planning
+</h3>
+
+<p>
+Understanding the opportunity, location and development
+requirements.
+</p>
+
+</div>
+
+
+<div class="process-card">
+
+<div class="process-number">2</div>
+
+<h3>
+Design
+</h3>
+
+<p>
+Creating thoughtful concepts designed around function and
+modern living.
+</p>
+
+</div>
+
+
+<div class="process-card">
+
+<div class="process-number">3</div>
+
+<h3>
+Development
+</h3>
+
+<p>
+Turning approved plans and concepts into quality property
+developments.
+</p>
+
+</div>
+
+
+<div class="process-card">
+
+<div class="process-number">4</div>
+
+<h3>
+Quality Review
+</h3>
+
+<p>
+Maintaining attention to project quality and standards.
+</p>
+
+</div>
+
+
+<div class="process-card">
+
+<div class="process-number">5</div>
+
+<h3>
+Completion
+</h3>
+
+<p>
+Delivering spaces designed for convenience and value.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- VIDEOS -->
+
+<section class="videos" id="videos">
+
+<div class="section">
+
+<div class="section-header">
+
+<div class="section-label">
+Inside SM Development
+</div>
+
+<h2>
+Our Developments in Motion
+</h2>
+
+<p>
+Take a closer look at developments, projects and company
+activities.
+</p>
+
+</div>
+
+<div class="video-grid">
+
+
+<div class="video-card">
+
+<video controls
+poster="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85">
+
+<source src="YOUR-FIRST-VIDEO.mp4" type="video/mp4">
+
+Your browser does not support video playback.
+
+</video>
+
+<div class="video-info">
+
+<h3>
+Our Development Vision
+</h3>
+
+<p>
+Discover the ideas and principles behind t
